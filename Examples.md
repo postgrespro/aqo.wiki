@@ -8,7 +8,7 @@
 ### Training of ML-core
 Before measuring the query execution time, each of the 113 JOB queries was executed ten times.
 ### Results
-The test results are shown in the graph below. Here t<sub>vnl</sub> denotes execution time of PostgreSQL with disabled AQO extension; t<sub>AQO</sub> denotes execution time with enabled AQO extension after training; ![ad[files/pg11_job_profit.txt]].
+The test results are shown in the graph below. Here t<sub>vnl</sub> denotes execution time of PostgreSQL with disabled AQO extension; t<sub>AQO</sub> denotes execution time with enabled AQO extension after training; [[files/pg11_job_profit.txt]].[This link](files/pg11_job_profit.txt)
 For most queries, execution time does not changed significantly. But for some queries execution time was significantly improved up to 7 times.
 Using AQO with one query, 27c.sql, lead to worsen execution time. This is a special case of zero-result queries, where most query plan nodes are never visited during execution. Features of the implementation of the PostgreSQL planner do not allow to detect such cases today and use them in the AQO extension.
 [[images/pg11_job_profit.png]]
