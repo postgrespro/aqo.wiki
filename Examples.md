@@ -7,6 +7,8 @@
 * min_parallel_index_scan_size = 0
 ### Training of ML-core
 Before measuring the query execution time, each of the 113 JOB queries was executed ten times.
+### Convergence issues
+The planner uses cardinality == 1 in the cases, than it can't compute planned cardinality. AQO suggests cardinality estimations more precisely, where cardinality > 1. It is cause some type of 'convergence' process which can be observed as fluctuations in the query execution time from launch to launch. You can see this, this and this pictures for example.
 ### Results
 The test results are shown in the graph below. Here t<sub>vnl</sub> denotes execution time of PostgreSQL with disabled AQO extension; t<sub>AQO</sub> denotes execution time with enabled AQO extension after training; [This link](files/pg11_job_profit.txt) contains source data for the query graph.
 For most queries, execution time does not changed significantly. But for some queries execution time was significantly improved up to 7 times.
