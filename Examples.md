@@ -8,7 +8,7 @@
 ### Training of ML-core
 Before measuring the query execution time, each of the 113 JOB queries was executed 20 times.
 ### Convergence issues
-The planner uses cardinality == 1 in the cases, than it can't compute planned cardinality. AQO suggests cardinality estimations more precisely, where cardinality > 1. It is cause some type of 'convergence' process which can be observed as fluctuations in the query execution time from launch to launch. You can see [this](images/pg11_job_10c_conv.png), [this](images/pg11_job_13a_conv.png) or [this](images/pg11_job_13b_conv.png) pictures for example. In most cases convergence achieved at 3-5 iterations.
+The planner uses cardinality == 1 in cases where it can't calculate planned cardinality. AQO suggests cardinality estimations more precisely, where cardinality > 1. It is cause some type of 'convergence' process which can be observed as fluctuations in the query execution time from launch to launch. You can see [this](images/pg11_job_10c_conv.png), [this](images/pg11_job_13a_conv.png) or [this](images/pg11_job_13b_conv.png) pictures for example. In most cases convergence achieved at 3-5 iterations.
 ### Results
 The test results are shown in the graph below. Here t<sub>vnl</sub> denotes execution time of PostgreSQL with disabled AQO extension; t<sub>AQO</sub> denotes execution time with enabled AQO extension after training; [This link](files/pg11_job_profit.txt) contains source data for the query graph.
 
