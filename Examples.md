@@ -8,4 +8,5 @@
 ### Training of ML-core
 Before measuring the query execution time, each of the 113 JOB queries was executed ten times.
 ### Results
+The test results are shown in the graph below. Here t_vnl denotes execution time of PostgreSQL with disabled AQO extension; t_AQO denotes execution time with enabled AQO extension after training.
 ![Profit of AQO extension](https://1.bp.blogspot.com/-_oy7mtPbaH8/XXDFIqbqf_I/AAAAAAAAAsM/SbkaxJJ5xzMpZWMtKFOfiCFlNHPTjUr8gCLcBGAs/s1600/profit.png)
