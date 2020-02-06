@@ -4,8 +4,8 @@
 * min_parallel_table_scan_size = 0
 * min_parallel_index_scan_size = 0
 ### Training of ML-core
-AQO was trained in `learn` mode on each of 113 queries. In this version some additional instruments for AQO convergence efficiency was added. And now AQO was trained on each query only for achieving the convergence, but no more than 100 iterations.
-Assume that convergence has achieved if 7 last executions of the query has cardinality error less than 0.1.
+AQO was trained in `learn` mode on each of 113 queries. In this version some additional instruments for AQO convergence efficiency was added. It allowed to learn AQO on each query only to achieving the convergence, but no more than 100 iterations.
+In this test we assumed that convergence has achieved if 7 last executions of the query has cardinality error less than 0.1. This strong criteria allows us to be sure that planner is not able to offer an alternative plan.
 The number of iterations that was required in this test to achieve the convergence criteria is shown in the figure below.
 
 [[JOB_v12_files/iters.png]]
