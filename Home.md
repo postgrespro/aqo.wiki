@@ -5,4 +5,4 @@
 * stable12 - for PostgreSQL 12
 * replication_support - unstable branch for PostgreSQL 9.6 and 10. Implemented replica training.
 
-Benchmark results can be found at [this](https://github.com/postgrespro/aqo/wiki/Benchmarking) page
+Benchmark results can be found at [this](https://github.com/postgrespro/aqo/wiki/Benchmarking) page.
