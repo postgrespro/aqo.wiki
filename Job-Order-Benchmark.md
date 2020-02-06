@@ -1,4 +1,3 @@
-# Job Order Benchmark
 ## How AQO accelerates queries execution over constant dataset
 ### postgresql.conf custom options:
 * shared_preload_libraries = 'aqo'
