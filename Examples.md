@@ -1,1 +1,1 @@
-- https://github.com/postgrespro/aqo/wiki/Job-Order-Benchmark
+- [Join Order Benchmark (AQO v. 1.1)](https://github.com/postgrespro/aqo/wiki/Job-Order-Benchmark-(AQO-v.-1.1))
