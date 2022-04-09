@@ -5,3 +5,4 @@ max_parallel_workers_per_gather = 0
 statement_timeout = 600000
 `
 we see the result:
+![](images/job_10min_limit)
