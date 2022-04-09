@@ -6,4 +6,4 @@ statement_timeout = 600000
 ```
 
 we see the result:
-![](images/job_10min_limit)
+![](https://github.com/postgrespro/aqo/wiki/images/job_10min_limit)
