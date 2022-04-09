@@ -5,7 +5,7 @@ max_parallel_workers_per_gather = 0
 statement_timeout = 600000
 ```
 
-we will see result on the graph below:
+we will see result on the graph below ([gnuplot template](images/job_10min_limit.gp), [raw data](job_over_v15/job_one_pass_limited.dat)):
 
 ![](https://github.com/postgrespro/aqo/wiki/images/job_10min_limit.png)
 
