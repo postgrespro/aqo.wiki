@@ -45,3 +45,6 @@ After enabling the partial learning feature (`aqo.learn_query_statement = 'on'`)
 A set of timed out queries slightly changed (**why?**). All queries fit into 10min limit now.
 Interruptions in the table - number of learnings on timed out queries. Learning process on some queries increased execution time. So, after successful execution we observe interruptions too. In the table we use '+' to show the fact of timed out query after successful execution.
 Also, for the most part of queries optimizer has found a good solution.
+
+Speedup factor as a result of AQO learning procedure shown at the picture below.
+![PG vs AQO comparison](job_over_v15/comparison.png)
