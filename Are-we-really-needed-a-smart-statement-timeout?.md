@@ -1,8 +1,11 @@
 # Intro
 If we make 'JOB' benchmark results with specific preferences ([script](job_over_v15/job_one_pass_limited)):
 ```
+fsync = off
 max_parallel_workers_per_gather = 0
 statement_timeout = 600000
+from_collapse_limit = 20
+join_collapse_limit = 20
 ```
 
 we will see the result on the graph below ([gnuplot template](images/job_10min_limit.gp), [raw data](job_over_v15/job_one_pass_limited.dat)):
