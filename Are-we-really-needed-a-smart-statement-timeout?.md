@@ -38,6 +38,8 @@ In summary we have a divergency table:
 |	77	|	30a.sql	|	14684	|	-	|
 |	104	|	7b.sql	|	579937	|	-	|
 
+Quick look into the explains show that it is a problem ([here](job_over_v15/controversial_query_explains_amd.txt) and [here](job_over_v15/controversial_query_explains_mac.txt)) of unsteadiness of estimations.
+
 # Use learning on partial plans
 After enabling the partial learning feature (`aqo.learn_query_statement = 'on'`) we got such a picture for the **timed out queries**:
 | Test Number | Query | Execution time, s | Interrupts |
