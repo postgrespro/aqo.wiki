@@ -2,17 +2,19 @@
 #
 # Make one pass of the Join Order Benchmark over a PostgreSQL instance.
 # Use 10 minutes time limit to break a query if it can't be executed in
-# reasonable time. 
+# a reasonable time. 
 #
-# use 'echo -e' to include \t symbol as tabulation in a string.
-#
+# Extraction of a value of execution time:
 # sed -n 's/.*"Execution Time": \([0-9]*\.[0-9]*\).*/\1/p'
-#
-# DESCRIPTION:
+# here:
 # -n (with ending symbol /p) - print the only lines where template was matched.
 # '.*' - sequence of any symbols.
 # '[0-9]*\.[0-9]*' - template of floating point value.
 # '\(' and '\)' - boundaries of a value of variable '\1'.
+# use 'echo -e' to include \t symbol as tabulation in a string.
+#
+# Additional PG preferences:
+#	fsync = off
 #
 # ##############################################################################
 
@@ -21,14 +23,15 @@ ulimit -c unlimited
 
 # Binaries and data dirs
 INSTDIR=`pwd`/tmp_install
-PGDATA=pgdata_imdb
 QUERY_DIR=../dbsamples/JOB/queries
+
+# export PGDATA=pgdata_imdb
+# export PGPORT=5432
+# export PGUSER=`whoami`
 
 #define environment
 export LD_LIBRARY_PATH=$INSTDIR/lib:$LD_LIBRARY_PATH
 export PATH=$INSTDIR/bin:$PATH
-export PGPORT=5432
-export PGUSER=`whoami`
 
 # Stop instances and clean logs.
 pg_ctl -D $PGDATA stop
@@ -56,11 +59,16 @@ filenum=1
 # Clear learning data.
 psql -c "DROP EXTENSION IF EXISTS AQO;"
 psql -c "ALTER SYSTEM SET max_parallel_workers_per_gather = 0" # Just stabilize results
-psql -c "ALTER SYSTEM SET log_min_messages = LOG"
 psql -c "ALTER SYSTEM SET statement_timeout = 600000" # Ten minutes limit per query
+psql -c "ALTER SYSTEM SET log_statement = 'none'"
+psql -c "ALTER SYSTEM SET max_parallel_workers_per_gather = 0"
+psql -c "ALTER SYSTEM SET from_collapse_limit = 20"
+psql -c "ALTER SYSTEM SET join_collapse_limit = 20"
 psql -c "SELECT pg_reload_conf();"
+psql -c "VACUUM ANALYZE" # Be firmly confident about a table statistics
 
-echo "Start the Join Order Benchmark ..."
+echo "The Join Order Benchmark 1Pass test ..."
+echo -e "Query Number\tQuery Name\tExecution Time, ms" > job_onepass_result.dat
 
 for file in $QUERY_DIR/*.sql
 do
@@ -69,7 +77,7 @@ do
   echo -n "EXPLAIN (ANALYZE, FORMAT JSON) " > test.sql
   cat $file >> test.sql
   exec_time=$(psql -f test.sql | sed -n 's/.*"Execution Time": \([0-9]*\.[0-9]*\).*/\1/p')
-  echo -e "$filenum\t$short_file\t$exec_time"
+  echo -e "$filenum\t$short_file\t$exec_time" >> job_onepass_result.dat
   filenum=$((filenum+1))
 done
 
