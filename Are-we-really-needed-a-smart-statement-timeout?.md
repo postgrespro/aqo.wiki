@@ -23,6 +23,7 @@ Benchmarking on Macbook Pro I see another set of 19 queries:
 
 `14a, 14c, 21a, 21b, 22a, 22b, 22c, 22d, 23b, 25a, 25c, 28b, 29a, 30a, 31a, 31b, 31c, 7a, 7b`.
 
+See raw data [here](job_over_v15/amd_1pass.dat) and [here](job_over_v15/mac_1pass.dat) respectively.
 In summary we have a divergency table:
 
 |	Test Number	|	Query Name	|	AMD	|	Mac	|
