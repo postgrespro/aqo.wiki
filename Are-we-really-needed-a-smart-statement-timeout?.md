@@ -1,5 +1,5 @@
 # Intro
-If we make 'JOB' benchmark results with specific preferences ([script](job_over_v15/job_one_pass_limited)):
+If we make 'JOB' benchmark results with specific preferences ([script](job_over_v15/job.sh)):
 ```
 fsync = off
 max_parallel_workers_per_gather = 0
