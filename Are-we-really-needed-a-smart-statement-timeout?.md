@@ -5,12 +5,13 @@ max_parallel_workers_per_gather = 0
 statement_timeout = 600000
 ```
 
-we will see result on the graph below ([gnuplot template](images/job_10min_limit.gp), [raw data](job_over_v15/job_one_pass_limited.dat)):
+we will see the result on the graph below ([gnuplot template](images/job_10min_limit.gp), [raw data](job_over_v15/job_one_pass_limited.dat)):
 
 ![](https://github.com/postgrespro/aqo/wiki/images/job_10min_limit.png)
 
-As you can see, we have 22 queries, that can't be executed in reasonable time:
-`14a.sql, 14c.sql, 19a.sql, 19c.sql, 21a.sql, 21b.sql, 22a.sql, 22b.sql, 22c.sql, 22d.sql, 25a.sql, 25c.sql, 28b.sql,  29a.sql, 29b.sql, 29c.sql, 30c.sql, 31a.sql, 31b.sql, 31c.sql, 7a.sql, 7b.sql.`
+As you can see, we have 15 queries, that can't be executed in reasonable time:
+`14a.sql, 14c.sql, 21a.sql, 21b.sql, 22a.sql, 22b.sql, 22c.sql, 22d.sql, 25a.sql, 25c.sql, 30a.sql, 30c.sql, 31a.sql, 31b.sql, 31c.sql.`
+The list slightly changes at another computer (Why?).
 
 This situation looks better with the parallel workers machinery usage, but for clarity we turned it off.
 What if we had a machinery to learn on a partial query plan, interrupted by a statement_timeout?
@@ -31,7 +32,7 @@ After enabling the partial learning feature (`aqo.learn_query_statement = 'on'`)
 |	52	|	22d.sql	|	10	|	3+2	|
 |	58	|	25a.sql	|	12	|	1+1	|
 |	60	|	25c.sql	|	16	|	4	|
-|	67	|	28a.sql	|	306	|	1	|
+|	67	|	28a.sql	|	306	|	0+1	|
 |	70	|	29a.sql	|	14	|	0+1+1	|
 |	72	|	29c.sql	|	14	|	0+2+2+2+1	|
 |	77	|	30a.sql	|	13	|	1+1	|
