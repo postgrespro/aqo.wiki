@@ -12,7 +12,10 @@ we will see the result on the graph below ([gnuplot template](images/job_10min_l
 
 ![](https://github.com/postgrespro/aqo/wiki/images/job_10min_limit.png)
 
-As you can see, we have some queries that can't be executed in reasonable time. So, it's a good idea to get some knowledge without waiting of finish of a worst query plan.
+As you can see, we have some queries that can't be executed in reasonable time.
+This situation looks better with the parallel workers machinery usage, but for clarity we turned it off.
+What if we had a machinery to learn on a partial query plan, interrupted by a statement_timeout?
+We should have a chance to recognize situations, when we were interrupted under AQO control and have an option to make one more attempt with, possible, different query plan.
 
 # Unstability of query executions
 The benchmark showed that we can get different plans on different computers with the same parameters. For example, AMD5800/48GB RAM/SSD gives us set of 17 timed out queries:
@@ -34,11 +37,6 @@ In summary we have a divergency table:
 |	72	|	29c.sql	|	-	|	120075	|
 |	77	|	30a.sql	|	14684	|	-	|
 |	104	|	7b.sql	|	579937	|	-	|
-
-
-This situation looks better with the parallel workers machinery usage, but for clarity we turned it off.
-What if we had a machinery to learn on a partial query plan, interrupted by a statement_timeout?
-We should have a chance to recognize situations, when we were interrupted under AQO control and have an option to make one more attempt with, possible, different query plan.
 
 # Use learning on partial plans
 After enabling the partial learning feature (`aqo.learn_query_statement = 'on'`) we got such a picture for the **timed out queries**:
