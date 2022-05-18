@@ -8,11 +8,9 @@
 
 ## Analytics
 * aqo_status(hash)
-* show_cardinality_errors(controlled)
+* show_cardinality_error(controlled)
 * show_execution_time(controlled)
 * aqo_ne_queries() ?
 
 ## Dubious
-* array_avg(arr) ???
-* array_mse(arr) ???
 * invalidate_deactivated_queries_cache()
