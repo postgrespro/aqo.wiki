@@ -8,7 +8,7 @@
 # Functions
 ## Storage management
 * aqo_cleanup()
-* aqo_drop_class(queryid)
+* _aqo_drop_class(queryid)_ - removes all data from the AQO storage related to the query class.
 * _aqo_reset_query(queryid)_ - removes the only learning data from the AQO storage. Doesn't touch the query class preferences and statistics.
 * aqo_enable_query(hash)
 * aqo_disable_query(hash)
