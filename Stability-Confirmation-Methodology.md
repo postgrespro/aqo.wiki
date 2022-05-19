@@ -15,12 +15,7 @@ Here the PostgreSQL instance with AQO installed stressed by all queries from sta
 * Don't forget to test on 32-bit hardware: this code uses many numbers and a number conversions.
 * Use sanitizers:
 ```
-CPPFLAGS="-O0 -fsanitize=address -fsanitize=undefined -fno-sanitize-recover \
--fno-sanitize=nonnull-attribute -fno-sanitize=alignment -fstack-protector -Wall \
--Wno-unused-parameter -Wno-sign-compare" LDFLAGS='-fsanitize=address \
--fsanitize=undefined -static-libasan' \
-./configure --enable-debug --enable-cassert --enable-tap-tests --with-libxml \
---with-icu >/dev/null && make >/dev/null && make -C contrib >/dev/null
+CPPFLAGS="-O0 -fsanitize=address -fsanitize=undefined -fno-sanitize-recover -fno-sanitize=nonnull-attribute -fno-sanitize=alignment -fstack-protector -Wall -Wno-unused-parameter -Wno-sign-compare" LDFLAGS='-fsanitize=address -fsanitize=undefined -static-libasan' ./configure --enable-debug --enable-cassert --enable-tap-tests --with-libxml --with-icu >/dev/null && make >/dev/null && make -C contrib >/dev/null
 
 ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:disable_coredump=0:strict_string_checks=1:check_initialization_order=1:strict_init_order=1 make -C contrib/aqo check
 ```
