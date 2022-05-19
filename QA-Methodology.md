@@ -1,5 +1,5 @@
 To realize how **stable** is AQO code, before a release it should be tested according to the steps:
-* _make check_, of course.
+* _make check_, _make check-world_, of course.
 * Stress test. See the bash script:
 ```
 ./configure --enable-tap-tests --enable-debug --enable-cassert >/dev/null
