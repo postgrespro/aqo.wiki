@@ -15,8 +15,8 @@
 
 ## Analytics
 * aqo_status(hash)
-* show_cardinality_error(controlled)
-* show_execution_time(controlled)
+* _aqo_cardinality_error(controlled)_ - show cardinality error for each known query class. If `controlled == true`, show the error of last execution under control of AQO. With `controlled == false` returns average cardinality error among all logged executions made without control of AQO.
+* aqo_execution_time(controlled) - show execution time for each known query class. Semantics of `controlled` parameter see in description of aqo_cardinality_error routine.
 
 ## Dubious
 * invalidate_deactivated_queries_cache()
