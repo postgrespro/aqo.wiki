@@ -7,9 +7,9 @@
 * _aqo.force_collect_stat_ - allow AQO to gather statistics on query executions even in `DISABLED` mode. Although AQO doesn't make any predictions, some additional overhead will be added.
 # Functions
 ## Storage management
-* aqo_cleanup()
-* _aqo_drop_class(queryid)_ - removes all data from the AQO storage related to the query class.
-* _aqo_reset_query(queryid)_ - removes the only learning data from the AQO storage. Doesn't touch the query class preferences and statistics.
+* _aqo_cleanup()_ - remove data related to a query classes which [partly] linked with removed relations.
+* _aqo_drop_class(queryid)_ - remove all data from the AQO storage related to the query class.
+* _aqo_reset_query(queryid)_ - remove the only learning data from the AQO storage. Doesn't touch the query class preferences and statistics.
 * aqo_enable_query(hash)
 * aqo_disable_query(hash)
 
