@@ -1,6 +1,18 @@
 To realize how **stable** is AQO code, before a release it should be tested according to the steps:
-1. _make check_, of course.
-2. Don't forget to test on 32-bit hardware: this code uses many numbers and a number conversions.
-2. _make installcheck_ in different modes of AQO.
-3. _[Join Order Benchmark](https://github.com/danolivo/jo-bench)_ - here we analyze speedup and convergency of an query execution time under control of AQO.
-4. _sqlancer_ - be used then 'relocatable' feature will be implemented.
+* _make check_, of course.
+* Stress test. See the bash script:
+```
+./configure --enable-tap-tests --enable-debug --enable-cassert >/dev/null
+make -j8 >/dev/null
+make check -C contrib/aqo
+
+echo "shared_preload_libraries='aqo'" >/tmp/extra.config
+echo "aqo.mode='intelligent'" >>/tmp/extra.config
+
+NO_TEMP_INSTALL=1 TEMP_CONFIG=/tmp/extra.config EXTRA_REGRESS_OPTS="--load-extension=aqo"  make -k check-world
+```
+Here the PostgreSQL instance with AQO installed stressed by all queries from standard tests. It wouldn't stop on error but we can analyse them later. Also we look for core files, of course ). 
+* Don't forget to test on 32-bit hardware: this code uses many numbers and a number conversions.
+* _make installcheck_ in different modes of AQO.
+* _[Join Order Benchmark](https://github.com/danolivo/jo-bench)_ - here we analyze speedup and convergency of an query execution time under control of AQO.
+* _sqlancer_ - be used then 'relocatable' feature will be implemented.
