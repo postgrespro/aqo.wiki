@@ -10,7 +10,6 @@
 * aqo_status(hash)
 * show_cardinality_error(controlled)
 * show_execution_time(controlled)
-* aqo_ne_queries() ?
 
 ## Dubious
 * invalidate_deactivated_queries_cache()
