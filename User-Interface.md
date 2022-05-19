@@ -1,3 +1,10 @@
+# GUCS
+* aqo.join_threshold;
+* aqo.learn_statement_timeout;
+* aqo.show_hash;
+* aqo.show_details;
+* aqo.force_collect_stat;
+* aqo.mode;
 # Functions
 ## Storage management
 * aqo_cleanup()
