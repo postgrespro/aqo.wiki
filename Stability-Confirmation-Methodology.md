@@ -1,4 +1,4 @@
-To realize how **stable** is AQO code, before a release it should be tested according to the steps:
+To realize how **stable** AQO code is, before a release it should be tested according to the steps:
 * _make check_, _make check-world_, of course.
 * Stress test. See the bash script:
 ```
