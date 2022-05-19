@@ -13,6 +13,17 @@ NO_TEMP_INSTALL=1 TEMP_CONFIG=/tmp/extra.config EXTRA_REGRESS_OPTS="--load-exten
 ```
 Here the PostgreSQL instance with AQO installed stressed by all queries from standard tests. It wouldn't stop on error but we can analyse them later. Also we look for core files, of course ). 
 * Don't forget to test on 32-bit hardware: this code uses many numbers and a number conversions.
+* Use sanitizers:
+```
+CPPFLAGS="-O0 -fsanitize=address -fsanitize=undefined -fno-sanitize-recover \
+-fno-sanitize=nonnull-attribute -fno-sanitize=alignment -fstack-protector -Wall \
+-Wno-unused-parameter -Wno-sign-compare" LDFLAGS='-fsanitize=address \
+-fsanitize=undefined -static-libasan' \
+./configure --enable-debug --enable-cassert --enable-tap-tests --with-libxml \
+--with-icu >/dev/null && make >/dev/null && make -C contrib >/dev/null
+
+make -C contrib/aqo check
+```
 * _make installcheck_ in different modes of AQO.
 * _[Join Order Benchmark](https://github.com/danolivo/jo-bench)_ - here we analyze speedup and convergency of an query execution time under control of AQO.
 * _sqlancer_ - be used then 'relocatable' feature will be implemented.
