@@ -22,8 +22,9 @@ CPPFLAGS="-O0 -fsanitize=address -fsanitize=undefined -fno-sanitize-recover \
 ./configure --enable-debug --enable-cassert --enable-tap-tests --with-libxml \
 --with-icu >/dev/null && make >/dev/null && make -C contrib >/dev/null
 
-make -C contrib/aqo check
+ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:disable_coredump=0:strict_string_checks=1:check_initialization_order=1:strict_init_order=1 make -C contrib/aqo check
 ```
+Remember to use `gcc` and clean object files from previous compilation.
 * _make installcheck_ in different modes of AQO.
 * _[Join Order Benchmark](https://github.com/danolivo/jo-bench)_ - here we analyze speedup and convergency of an query execution time under control of AQO.
 * _sqlancer_ - be used then 'relocatable' feature will be implemented.
