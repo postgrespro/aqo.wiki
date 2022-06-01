@@ -23,3 +23,7 @@ Remember to use `gcc` and clean object files from previous compilation.
 * _make installcheck_ in different modes of AQO.
 * _[Join Order Benchmark](https://github.com/danolivo/jo-bench)_ - here we analyze speedup and convergency of an query execution time under control of AQO.
 * _sqlancer_ - be used then 'relocatable' feature will be implemented.
+
+# Tips for black-box tests
+Sometimes, we can use AQO in some complex environment, like an ORM or a synthetic test bench. So, it's difficult to say when AQO works correctly, if no any cores found, of course :). Also, AQO tries to throw as little ERRORs as possible to not break DBMS and log strange situations. List of log messages for dubious situations:
+* [AQO] Unexpected number of features for hash ...
