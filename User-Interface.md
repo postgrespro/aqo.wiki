@@ -10,17 +10,17 @@ AQO adds into postgres catalog several additional functions.
 ## Storage management
 * _aqo_cleanup()_ - remove data related to a query classes which [partly] linked with removed relations. Returns a number of removed feature spaces (classes) and feature subspaces.
 * _aqo_reset()_ - remove learning data from the AQO storage.
-* aqo_enable_class(queryid)
-* aqo_disable_class(queryid)
+* _aqo_enable_class(queryid)_
+* _aqo_disable_class(queryid)_
 * _aqo_drop_class(queryid)_ - remove all data from the AQO storage related to the query class.
-* aqo_queries_update() - for specific queryid allow to manually change some class settings: feature space ID, learn or not AQO on this class, use AQO for cardinality predictions of queries, included in this class, use autotuning or not.
+* _aqo_queries_update()_ - for specific queryid allow to manually change some class settings: feature space ID, learn or not AQO on this class, use AQO for cardinality predictions of queries, included in this class, use autotuning or not.
 
 ## Analytics
 * _aqo_cardinality_error(controlled)_ - show cardinality error for each known query class. If `controlled == true`, show the error of last execution under control of AQO. With `controlled == false` returns average cardinality error among all logged executions made without control of AQO.
-* aqo_execution_time(controlled) - show execution time for each known query class. Semantics of `controlled` parameter see in description of aqo_cardinality_error routine.
+* _aqo_execution_time(controlled)_ - show execution time for each known query class. Semantics of `controlled` parameter see in description of aqo_cardinality_error routine.
 
 ## Sources for AQO interface VIEWs
-* aqo_data()
-* aqo_queries()
-* aqo_query_stat()
-* aqo_query_texts()
+* _aqo_data()_
+* _aqo_queries()_
+* _aqo_query_stat()_
+* _aqo_query_texts()_
