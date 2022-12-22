@@ -24,4 +24,3 @@ c-cpp.yml - names of branches, patch filename.
 * Implementation of the cleanup bgworker requires object_access_hook_type, new GUC 'aqo.cleanup_bgworker', changing of cleanup_aqo_database()
 * _Core patch_ - multilevel adjustment logic
 * Core logic of copyfuncs.c is changed
-* _aqo_shared.h_ - some non-critical changes can be pushed back to stable branches.
