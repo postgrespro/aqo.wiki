@@ -5,14 +5,14 @@
 * _aqo.join_threshold_ - ignore queries which embodies lesser number of joins.
 * _aqo.learn_statement_timeout_ - AQO will use current state of a plan tree to improve future predictions if query is interrupted with statement timeout.
 * _aqo.force_collect_stat_ - allow AQO to gather statistics on query executions even in `DISABLED` mode. Although AQO doesn't make any predictions, some additional overhead will be added.
-* _aqo.wide_search - enable searching neighbours with the same fss among different query classes.
-* _aqo.fs_max_items - max number of feature spaces that AQO can operate with.
-* _aqo.fss_max_items - max number of feature subspaces that AQO can operate with.
-* _aqo.querytext_max_size - max size of query text, which is saved in aqo_query_texts.
-* _aqo.min_neighbors_for_predicting - min number of neighbors is used for cardinality prediction: if there are fewer of them, AQO won't make prediction.
-* _aqo.predict_with_few_neighbors - enable to make predictions with fewer neighbors than were found
-* aqo.statement_timeout - the initial value of smart statement timeout is for manual training of aqo on complex queries.
-* _aqo.dsm_size_max - Maximum size of dynamic shared memory which AQO could allocate to store learning data. 
+* _aqo.wide_search_ - enable searching neighbours with the same fss among different query classes.
+* _aqo.fs_max_items_ - max number of feature spaces that AQO can operate with.
+* _aqo.fss_max_items_ - max number of feature subspaces that AQO can operate with.
+* _aqo.querytext_max_size_ - max size of query text, which is saved in aqo_query_texts.
+* _aqo.min_neighbors_for_predicting_ - min number of neighbors is used for cardinality prediction: if there are fewer of them, AQO won't make prediction.
+* _aqo.predict_with_few_neighbors_ - enable to make predictions with fewer neighbors than were found
+* _aqo.statement_timeout_ - the initial value of smart statement timeout is for manual training of aqo on complex queries.
+* _aqo.dsm_size_max_ - Maximum size of dynamic shared memory which AQO could allocate to store learning data. 
 # Functions
 AQO adds into postgres catalog several additional functions.
 ## Storage management
