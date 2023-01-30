@@ -11,8 +11,7 @@
 * _aqo.querytext_max_size_ - max size of query text, which is saved in aqo_query_texts.
 * _aqo.min_neighbors_for_predicting_ - min number of neighbors is used for cardinality prediction: if there are fewer of them, AQO won't make prediction.
 * _aqo.predict_with_few_neighbors_ - enable to make predictions with fewer neighbors than were found
-* _aqo.statement_timeout_ - the initial value of smart statement timeout is for manual training of aqo on complex queries.
-* _aqo.dsm_size_max_ - Maximum size of dynamic shared memory which AQO could allocate to store learning data. 
+* _aqo.statement_timeout_ - the initial value of smart statement timeout is for manual training of AQO on complex queries.
 # Functions
 AQO adds into postgres catalog several additional functions.
 ## Storage management
