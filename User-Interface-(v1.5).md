@@ -5,7 +5,7 @@
 * _aqo.join_threshold_ - ignore queries which embodies lesser number of joins.
 * _aqo.learn_statement_timeout_ - AQO will use current state of a plan tree to improve future predictions if query is interrupted with statement timeout.
 * _aqo.force_collect_stat_ - allow AQO to gather statistics on query executions even in `DISABLED` mode. Although AQO doesn't make any predictions, some additional overhead will be added.
-* _aqo.wide_search_ - enable searching neighbours with the same fss among different query classes.
+* _aqo.wide_search_ - enable searching neighbors with the same fss among different query classes.
 * _aqo.fs_max_items_ - maximum number of feature spaces that AQO can operate with.
 * _aqo.fss_max_items_ - maximum number of feature subspaces that AQO can operate with.
 * _aqo.querytext_max_size_ - maximum size of query text, which is saved in aqo_query_texts.
