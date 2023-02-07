@@ -11,5 +11,5 @@
 * _aqo_memory_usage_ - used to display sizes of aqo's memory contexts and hash tables.
 ## AQO VIEWs
 Add extension columns for _aqo_queries_, which present smart_statement_timeout and count_increase_timeout values. 
-_smart_statement_timeout_ - value of smart_statement_timeout for this query class.
-_count_increase_timeout_ - how many times have been increased smart_statement_timeout value for this query class.
+* _smart_statement_timeout_ - value of smart_statement_timeout for this query class.
+* _count_increase_timeout_ - how many times have been increased smart_statement_timeout value for this query class.
